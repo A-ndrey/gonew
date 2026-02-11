@@ -3,12 +3,13 @@ package builder
 import (
 	"bufio"
 	"fmt"
-	"github.com/A-ndrey/gonew/file/license"
-	"github.com/A-ndrey/gonew/git"
 	"os"
 	"os/exec"
 	"regexp"
 	"strings"
+
+	"github.com/A-ndrey/gonew/git"
+	"github.com/A-ndrey/gonew/license"
 )
 
 var scanner = bufio.NewScanner(os.Stdin)
@@ -41,7 +42,7 @@ func (b *Builder) askProject() {
 }
 
 func (b *Builder) askGoMod() {
-	if !inputBool("Add go.mod file", true) {
+	if !inputBool("Add go.mod fs", true) {
 		return
 	}
 	if b.gitLink != "" {
@@ -61,7 +62,7 @@ func (b *Builder) askGoMod() {
 }
 
 func (b *Builder) askGitignore() {
-	if !inputBool("Add .gitignore file", false) {
+	if !inputBool("Add .gitignore fs", false) {
 		return
 	}
 	b.gitignore = append(b.gitignore, "go")
@@ -72,14 +73,14 @@ func (b *Builder) askGitignore() {
 }
 
 func (b *Builder) askReadMe() {
-	b.readMe = inputBool("Add README.md file", false)
+	b.readMe = inputBool("Add README.md fs", false)
 }
 
 func (b *Builder) askLicense() {
-	if !inputBool("Add LICENSE file (currently available only MIT)", true) {
+	if !inputBool("Add LICENSE fs (currently available only MITKey)", true) {
 		return
 	}
-	b.license = license.MIT
+	b.license = license.MITKey
 	b.authorName = inputStr("Enter your name for license", "")
 }
 
@@ -120,7 +121,7 @@ func inputBool(message string, def bool) bool {
 }
 
 func defaultGoVersion() (ver string) {
-	ver = "1.18"
+	ver = "1.23"
 	verRE := regexp.MustCompile(`go(1.\d{2})`)
 	out, err := exec.Command("go", "version").Output()
 	if err != nil {

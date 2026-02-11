@@ -1,7 +1,6 @@
 package git
 
 import (
-	"fmt"
 	"os/exec"
 	"strings"
 )
@@ -50,8 +49,14 @@ func ModuleName(link string) string {
 	return ""
 }
 
-func Clone(link string) error {
-	cmd := exec.Command("git", "clone", link)
-	fmt.Println("Cloning from git ", link)
-	return cmd.Run()
+func RemoteLink(projectDir string) string {
+	cmd := exec.Command("git", "remote", "get-url", "origin")
+	cmd.Dir = projectDir
+
+	out, err := cmd.Output()
+	if err != nil {
+		return ""
+	}
+
+	return strings.TrimSpace(string(out))
 }

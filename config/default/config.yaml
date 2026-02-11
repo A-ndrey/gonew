@@ -1,0 +1,15 @@
+gitignore:
+  add: true
+  userInput: true
+  types: [go]
+license:
+  add: true
+  userInput: true
+layout:
+  add: true
+  userInput: true
+buildtool:
+  add: true
+  userInput: true
+
+

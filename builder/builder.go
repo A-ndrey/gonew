@@ -1,11 +1,14 @@
 package builder
 
 import (
-	"github.com/A-ndrey/gonew/file"
-	"github.com/A-ndrey/gonew/file/license"
-	git2 "github.com/A-ndrey/gonew/git"
 	"os"
 	"time"
+
+	"github.com/A-ndrey/gonew/fs/license"
+
+	"github.com/A-ndrey/gonew/fs"
+	git2 "github.com/A-ndrey/gonew/git"
+	license2 "github.com/A-ndrey/gonew/license"
 )
 
 type Builder struct {
@@ -86,7 +89,7 @@ func (b *Builder) genProjectStruct() error {
 		return err
 	}
 
-	err = file.CreateMain()
+	err = fs.CreateMain()
 	if err != nil {
 		return err
 	}
@@ -105,7 +108,7 @@ func (b *Builder) addGoModFile() error {
 		return nil
 	}
 
-	err := file.CreateGoMod(b.gomod.moduleName, b.gomod.goVersion)
+	err := fs.CreateGoMod(b.gomod.moduleName, b.gomod.goVersion)
 	if err != nil {
 		return err
 	}
@@ -124,7 +127,7 @@ func (b *Builder) addGitignoreFile() error {
 		return err
 	}
 
-	err = file.Create(fileName, content)
+	err = fs.CreateFile(fileName, content)
 	if err != nil {
 		return err
 	}
@@ -133,7 +136,7 @@ func (b *Builder) addGitignoreFile() error {
 }
 
 func (b *Builder) addReadMeFile() error {
-	err := file.CreateReadMe(b.projectName)
+	err := fs.CreateReadMe(b.projectName)
 	if err != nil {
 		return err
 	}
@@ -150,14 +153,14 @@ func (b *Builder) addLicenseFile() error {
 	var err error
 
 	switch b.license {
-	case license.MIT:
-		licenseContent, err = license.GenerateMITLicense(time.Now().Year(), b.authorName)
+	case license2.MITKey:
+		licenseContent, err = license2.GenerateMITLicense(time.Now().Year(), b.authorName)
 	}
 	if err != nil {
 		return err
 	}
 
-	err = file.Create("LICENSE", licenseContent)
+	err = fs.CreateFile("LICENSE", licenseContent)
 	if err != nil {
 		return err
 	}
